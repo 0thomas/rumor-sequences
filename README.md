@@ -8,6 +8,18 @@ The state at launch row `n` is `z`. Each subsequent row `m` replaces
 `x` by `(b*x) mod m`. Reported first-zero rows count the launch row as row
 `n`. Subtract `n` to obtain the number of steps.
 
+## When is the first multiple exact?
+
+Let `S` be the first multiple of the base `b` strictly after row `n`. All
+states at `S` must be multiples of `b`. Every such state below `S` is
+reachable for every positive launch row **if and only if the base is prime**.
+
+For a composite base let `d` be its smallest prime factor. For any positive
+integer `u`, set `S = d b^d u` and `n = S - d - 1`. Among the states
+`b^d v` with `0 < v < d u`, exactly those with `d` dividing `v` are reachable.
+For example, with `b=4, u=2` at row 64, launches from row 61 reach 32 and
+miss both 16 and 48.
+
 ## Lean proofs
 
 With Elan installed, run the following in the repository root. Lean 4.33.1
@@ -20,6 +32,7 @@ export LEAN_PATH=../build
 lean -o ../build/Translation.olean Translation.lean
 lean -o ../build/Prime.olean Prime.lean
 lean -o ../build/Filters.olean Filters.lean
+lean -o ../build/Characterization.olean Characterization.lean
 ```
 
 - [Translation](lean/Translation.lean) proves an exact boundary correction
@@ -32,6 +45,12 @@ lean -o ../build/Filters.olean Filters.lean
 - [Filters](lean/Filters.lean) proves zero absorption, residue reduction,
   the complement recurrence, the binary digit filter and two ways to combine
   consecutive binary updates.
+- [Characterization](lean/Characterization.lean) proves the converse, the
+  exact image in the stated class and the characterization of prime bases.
+
+The [axiom reports](results/lean.txt) are generated with `#print axioms`.
+Run `python3 tests/theorems.py` from the repository root for independent
+small tests by enumeration and modular inversion.
 
 The natural-number recurrence follows the indexing in the
 [Left to Solve problem](https://lefttosolve.com/p/oeis-a177356/agent.txt).
