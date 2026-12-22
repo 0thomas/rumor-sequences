@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the specific commit used."
+title: "First-zero records for running modulus recursions: Lean proofs and computations"
+authors:
+  - family-names: Koruga
+    given-names: Thomas
+type: software
+license: MIT
+repository-code: "https://github.com/0thomas/rumor-sequences"
+keywords:
+  - running modulus recursions
+  - rumor sequences
+  - A177356
+  - Lean
