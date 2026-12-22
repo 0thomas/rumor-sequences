@@ -33,6 +33,7 @@ lean -o ../build/Translation.olean Translation.lean
 lean -o ../build/Prime.olean Prime.lean
 lean -o ../build/Filters.olean Filters.lean
 lean -o ../build/Characterization.olean Characterization.lean
+lean -o ../build/Intervals.olean Intervals.lean
 ```
 
 - [Translation](lean/Translation.lean) proves an exact boundary correction
@@ -47,6 +48,11 @@ lean -o ../build/Characterization.olean Characterization.lean
   consecutive binary updates.
 - [Characterization](lean/Characterization.lean) proves the converse, the
   exact image in the stated class and the characterization of prime bases.
+- [Intervals](lean/Intervals.lean) defines the signed-seed recurrence,
+  reduces it to natural seeds after one step, and proves that a family of
+  upper tests and a single lower witness certify an entire interval.
+  The numerical hypotheses of this last theorem are checked by programs
+  outside Lean.
 
 The [axiom reports](results/lean.txt) are generated with `#print axioms`.
 Run `python3 tests/theorems.py` from the repository root for independent

@@ -23,3 +23,7 @@
 'Rumor.Cuts.obstruction' depends on axioms: [propext, Quot.sound]
 'Rumor.Cuts.class_iff' depends on axioms: [propext, Quot.sound]
 'Rumor.Cuts.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rumor.Intervals.signed_reduce' depends on axioms: [propext, Quot.sound]
+'Rumor.Intervals.sufficient' depends on axioms: [propext, Quot.sound]
+'Rumor.Intervals.reuse' depends on axioms: [propext, Quot.sound]
+'Rumor.Intervals.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
